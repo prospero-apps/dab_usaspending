@@ -36,8 +36,10 @@ targets:
       catalog: 
         default: "usaspending_test"
     permissions:
-      - user_name: ps2003_op.pl#ext#@ps2003op.onmicrosoft.com
+      - service_principal_name: ab1758a0-17c0-49c6-883f-4877850f3555
         level: CAN_MANAGE
+    run_as:
+      service_principal_name: ab1758a0-17c0-49c6-883f-4877850f3555
 
   prod:
     mode: production
@@ -49,5 +51,7 @@ targets:
       catalog: 
         default: "usaspending_prod"
     permissions:
-      - user_name: ps2003_op.pl#ext#@ps2003op.onmicrosoft.com
+      - service_principal_name: 719e9d3c-7dc5-4b90-9476-624699436791
         level: CAN_MANAGE
+    run_as:
+      service_principal_name: 719e9d3c-7dc5-4b90-9476-624699436791
