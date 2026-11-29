@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    pipeline_usaspending_etl_pipeline:
+      name: usaspending_etl_pipeline
+      configuration:
+        catalog: "${var.catalog}"
+      libraries:
+        - notebook:
+            path: ../usaspending_etl/dlt/01_bronze/01_bronze_usaspending.ipynb
+        - notebook:
+            path: ../usaspending_etl/dlt/02_silver/02_silver_usaspending.ipynb
+        - notebook:
+            path: ../usaspending_etl/dlt/03_gold/03_gold_usaspending_recipient_summary.ipynb
+        - notebook:
+            path: ../usaspending_etl/dlt/03_gold/03_gold_usaspending_agency_summary.ipynb
+      schema: default
+      photon: true
+      catalog: "${var.catalog}"
+      serverless: true

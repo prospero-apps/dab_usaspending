@@ -1,0 +1,6 @@
+[run]
+omit =
+    # files to exclude
+    src/dab_usaspending/*.py
+    src/__init__.py
+    src/*/__init__.py
